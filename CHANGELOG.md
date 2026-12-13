@@ -4,7 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Fixed
+## [0.1.1] - 2026-12-13
+
+### Security
+
+Upgrade if your app passes untrusted HTML or keywords to the analyzer.
+
 - `helpers.calculateKeywordDensity` parses the HTML in an inert `DOMParser` document instead of the live page.
 - Keywords and related keywords are escaped before being used in regular expressions. Keywords such as `c++` no longer break the meta title and meta description checks.
 - Video counting stays fast on large or malformed HTML.
@@ -81,5 +86,6 @@ Every check was reviewed against current Google Search Central guidance, with th
 - Added a Vitest suite (`yarn test`) with regression snapshots, and run it in CI.
 - `yarn check:imports` now also fails on undeclared packages and on Node built-ins without a browser polyfill.
 
-[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/vuminhhoa/seo-analyzer/releases/tag/v0.1.0
