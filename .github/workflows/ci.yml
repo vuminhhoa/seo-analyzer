@@ -53,8 +53,9 @@ jobs:
       # No dependency cache in a release build.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
+          # No registry-url: it writes an .npmrc with ${NODE_AUTH_TOKEN}, which yarn 1 refuses
+          # to read when unset. Trusted publishing needs no token.
           node-version: 24
-          registry-url: https://registry.npmjs.org
       - name: Tag matches package.json version
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
       - name: npm CLI with trusted publishing (11.5.1+)
