@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 permissions:
@@ -33,3 +34,31 @@ jobs:
       - run: yarn lint
       - run: yarn test
       - run: yarn build
+
+  # Publishes to npm when a v* tag is pushed, after both builds pass. npm trusted publishing
+  # (OIDC): no token, provenance attached automatically. https://docs.npmjs.com/trusted-publishers
+  publish:
+    name: Publish to npm
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No dependency cache in a release build.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: npm CLI with trusted publishing (11.5.1+)
+        run: npm install -g npm@11
+      - run: yarn install --frozen-lockfile
+      # prepublishOnly runs lint, test and build.
+      - run: npm publish --access public
