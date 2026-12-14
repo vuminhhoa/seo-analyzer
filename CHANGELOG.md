@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14
+
+The first release on npm with the 0.1.1 fixes: 0.1.1 was tagged but never reached npm. Same code as 0.1.1.
+
+### Changed
+
+- Releases are staged on npm by GitHub Actions (trusted publishing, with provenance) and go live once the maintainer approves them with 2FA.
+
 ## [0.1.1] - 2026-12-13
 
 ### Security
@@ -86,6 +94,7 @@ Every check was reviewed against current Google Search Central guidance, with th
 - Added a Vitest suite (`yarn test`) with regression snapshots, and run it in CI.
 - `yarn check:imports` now also fails on undeclared packages and on Node built-ins without a browser polyfill.
 
-[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/vuminhhoa/seo-analyzer/releases/tag/v0.1.0

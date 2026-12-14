@@ -1,6 +1,6 @@
 {
   "name": "@vuminhhoa/seo-analyzer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "SEO and readability content analysis library with ready-made React (Shopify Polaris) result components. Based on the yoastseo package by Team Yoast.",
   "keywords": [
     "seo",
