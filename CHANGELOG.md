@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-14
+
+### Changed
+
+- The package no longer ships source maps: 912 kB instead of 2.1 MB (4.4 MB unpacked instead of 11.9 MB). The build is Babel output close to the source, which is on GitHub; your bundler makes its own maps.
+
 ## [0.1.2] - 2026-12-14
 
 The first release on npm with the 0.1.1 fixes: 0.1.1 was tagged but never reached npm. Same code as 0.1.1.
@@ -94,7 +100,8 @@ Every check was reviewed against current Google Search Central guidance, with th
 - Added a Vitest suite (`yarn test`) with regression snapshots, and run it in CI.
 - `yarn check:imports` now also fails on undeclared packages and on Node built-ins without a browser polyfill.
 
-[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/vuminhhoa/seo-analyzer/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/vuminhhoa/seo-analyzer/releases/tag/v0.1.0
